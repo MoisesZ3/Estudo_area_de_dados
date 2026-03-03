@@ -1,0 +1,16 @@
+﻿# ===== Fabric-like local environment =====
+# Core data tools
+pandas
+pyarrow==23.0.1
+
+# Spark (recomendado manter a mesma versão que você já tem instalada)
+pyspark==4.1.1
+
+# Delta Lake (fallback sem precisar de jars do delta-spark)
+deltalake
+
+# SemPy (Semantic Link do Fabric)
+semantic-link-sempy==0.11.2
+
+# Extra
+rich
