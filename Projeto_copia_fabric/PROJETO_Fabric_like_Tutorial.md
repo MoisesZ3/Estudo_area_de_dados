@@ -1,13 +1,25 @@
-🚀 Projeto Lakehouse Estilo Microsoft FabricEste projeto demonstra como montar, em um ambiente local, uma arquitetura que emula o Lakehouse do Microsoft Fabric. O foco é a organização entre dados não gerenciados (Files) e dados gerenciados em tabelas transacionais (Tables usando Delta Lake).📋 Visão Geral do DesignNo Fabric, o Lakehouse Explorer organiza os dados em dois grandes baldes:Files: Área "não gerenciada" (Bronze/Raw). Suporta qualquer formato (Excel, CSV, JSON, XML, Parquet, Imagens).Tables: Área "gerenciada" (Silver/Gold). As tabelas são obrigatoriamente no formato Delta (Parquet + log de transações _delta_log).🛠️ 0) Pré-requisitosPython: 3.10 ou 3.11.VS Code: Extensão Python e Jupyter instaladas.Ambiente Virtual: Recomendado (venv).📂 1) Estrutura de PastasCrie a estrutura abaixo para refletir fielmente o ambiente do Fabric:Plaintextseu_projeto/
+# 🚀 Projeto Lakehouse Estilo Microsoft Fabric — Tutorial Completo
+
+Este guia ensina a montar, do zero, um projeto local que **imita o Lakehouse do Microsoft Fabric**: estrutura de pastas **Files** (não gerenciada) e **Tables** (tabelas **Delta**), leitura de **Excel/CSV/JSON/XML/Parquet** e **conversão para Delta**.
+
+---
+
+## 📂 1) Estrutura de Pastas "Igual ao Fabric"
+Crie as pastas abaixo para refletir fielmente o **Lakehouse Explorer**.
+
+```text
+seu_projeto/
 ├─ lakehouse/
-│  ├─ Files/          # Área não gerenciada (Landing/Raw)
+│  ├─ Files/          # Área não gerenciada (qualquer arquivo)
 │  │  ├─ landing/
 │  │  └─ raw/
-│  └─ Tables/         # Área gerenciada (Tabelas Delta)
+│  └─ Tables/         # Área gerenciada (tabelas Delta)
 │     └─ dbo/
-├─ notebooks/         # Experimentos e ETLs
-└─ src/               # Scripts de automação (Fabric-like)
-Comandos de CriaçãoSOComandoPowerShellmkdir -Force .\lakehouse\Files\landing, .\lakehouse\Files\raw, .\lakehouse\Tables\dbo, .\notebooks, .\src\fabric_likeBash/Linuxmkdir -p ./lakehouse/Files/landing ./lakehouse/Files/raw ./lakehouse/Tables/dbo ./notebooks ./src/fabric_like📦 2) Instalação de DependênciasExecute no terminal para garantir suporte a todos os formatos de I/O do Pandas:Bashpip install --upgrade pip setuptools wheel
+├─ notebooks/         # Seus notebooks (.ipynb)
+└─ src/               # Scripts de automação
+   └─ fabric_like/
+
+📦 2) Instalação de DependênciasExecute no terminal para garantir suporte a todos os formatos de I/O do Pandas:Bashpip install --upgrade pip setuptools wheel
 pip install pandas openpyxl pyarrow lxml deltalake
 # Opcionais para formatos específicos
 pip install pyxlsb odfpy fastparquet
